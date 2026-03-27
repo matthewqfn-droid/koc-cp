@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>悅動會 KOC 計劃書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ══ Themes ══ */
+    .theme-gold {
+      --accent:       oklch(0.72 0.12 68);
+      --accent-mid:   oklch(0.60 0.08 68);
+      --accent-pale:  oklch(0.96 0.03 68);
+      --accent-soft:  oklch(0.94 0.018 68);
+      --cover-glow-a: oklch(0.72 0.12 68 / 0.12);
+      --cover-glow-b: oklch(0.42 0.06 280 / 0.25);
+      --ink:          oklch(0.16 0.02 285);
+      --ink-mid:      oklch(0.38 0.02 285);
+      --ink-dim:      oklch(0.52 0.015 285);
+      --rule:         oklch(0.86 0.012 68);
+      --bg:           oklch(0.985 0.005 68);
+      --surface:      oklch(0.975 0.008 68);
+    }
+    .theme-jade {
+      --accent:       oklch(0.52 0.12 168);
+      --accent-mid:   oklch(0.44 0.10 168);
+      --accent-pale:  oklch(0.94 0.04 168);
+      --accent-soft:  oklch(0.96 0.025 168);
+      --cover-glow-a: oklch(0.52 0.12 168 / 0.18);
+      --cover-glow-b: oklch(0.32 0.06 200 / 0.28);
+      --ink:          oklch(0.15 0.02 200);
+      --ink-mid:      oklch(0.36 0.02 200);
+      --ink-dim:      oklch(0.54 0.015 200);
+      --rule:         oklch(0.88 0.012 168);
+      --bg:           oklch(0.988 0.005 168);
+      --surface:      oklch(0.976 0.008 168);
+    }
+
+    /* ══ App shell ══ */
+    html { font-size: 15px; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif TC', 'Songti SC', serif;
+      background: oklch(0.13 0.025 260);
+      color: oklch(0.92 0.01 260);
+      line-height: 1.8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Nav bar ── */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: oklch(0.11 0.028 260);
+      border-bottom: 1px solid oklch(0.22 0.03 260);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 2rem;
+      height: 52px;
+    }
+    .nav-brand {
+      font-family: 'Fraunces', serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      color: oklch(0.55 0.04 260);
+      white-space: nowrap;
+      margin-right: 2rem;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      flex: 1;
+    }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      padding: 0 1.2rem;
+      height: 52px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: oklch(0.55 0.03 260);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+    .nav-tab:hover { color: oklch(0.80 0.03 260); }
+    .nav-tab.active-gold {
+      color: oklch(0.72 0.12 68);
+      border-bottom-color: oklch(0.72 0.12 68);
+    }
+    .nav-tab.active-jade {
+      color: oklch(0.60 0.10 168);
+      border-bottom-color: oklch(0.60 0.10 168);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-left: auto;
+    }
+    .nav-print {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      background: oklch(0.20 0.025 260);
+      border: 1px solid oklch(0.28 0.03 260);
+      border-radius: 3px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: oklch(0.72 0.03 260);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-print:hover {
+      background: oklch(0.26 0.03 260);
+      color: oklch(0.90 0.02 260);
+    }
+
+    /* ── Plans container ── */
+    .plans-container { }
+
+    .plan-wrap {
+      display: none;
+    }
+    .plan-wrap.visible {
+      display: block;
+    }
+
+    /* ── Page wrapper ── */
+    .page-wrapper {
+      max-width: 820px;
+      margin: 2.4rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    /* ── Document shell ── */
+    .doc {
+      background: var(--bg);
+      box-shadow: 0 4px 48px oklch(0.08 0.02 260 / 0.7), 0 1px 3px oklch(0.08 0.02 260 / 0.4);
+    }
+
+    /* ── Cover ── */
+    .cover {
+      background: var(--ink);
+      padding: 4rem 3.6rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 92% 8%,  var(--cover-glow-a) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 75% at 8%  92%,  var(--cover-glow-b) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cover-eyebrow {
+      font-family: 'Fraunces', serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 2.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .cover-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: color-mix(in oklch, var(--accent) 35%, transparent);
+    }
+    .cover-title {
+      font-family: 'Fraunces', 'Noto Serif TC', serif;
+      font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: color-mix(in oklch, var(--accent-pale) 85%, white 15%);
+      margin-bottom: 0.9rem;
+    }
+    .cover-sub {
+      font-size: 0.92rem;
+      color: color-mix(in oklch, var(--accent) 50%, var(--ink-dim) 50%);
+      letter-spacing: 0.03em;
+      line-height: 1.75;
+      margin-bottom: 2.6rem;
+      max-width: 38rem;
+    }
+    .cover-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cover-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.8rem;
+      border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+      color: color-mix(in oklch, var(--accent) 65%, var(--ink-dim) 35%);
+      border-radius: 2px;
+    }
+
+    /* ── Body ── */
+    .body { padding: 3rem 3.6rem 3.6rem; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 3rem; }
+    .section + .section {
+      border-top: 1px solid var(--rule);
+      padding-top: 3rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+    .section-num {
+      font-family: 'Fraunces', serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      flex-shrink: 0;
+      padding-top: 0.15em;
+    }
+    .section-title {
+      font-family: 'Fraunces', 'Noto Serif TC', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .lead {
+      font-size: 0.96rem;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      margin-bottom: 1.4rem;
+      max-width: 44rem;
+    }
+
+    /* ── Advantages (Plan A) ── */
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-bottom: 0.5rem;
+    }
+    .adv-item { background: var(--surface); padding: 1.3rem 1.2rem; }
+    .adv-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .adv-title { font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+    .adv-body  { font-size: 0.8rem;  color: var(--ink-dim); line-height: 1.75; }
+
+    /* ── Subsection (Plan A) ── */
+    .subsection { margin-bottom: 2rem; }
+    .subsection-header {
+      display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem;
+    }
+    .subsection-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+    .subsection-title { font-size: 0.98rem; font-weight: 600; color: var(--ink); letter-spacing: 0.02em; }
+    .subsection-limit {
+      margin-left: auto;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      background: var(--ink);
+      color: var(--accent-pale);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── Commission list (Plan A) ── */
+    .commission-list { display: flex; flex-direction: column; gap: 2px; }
+    .comm-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      gap: 1rem;
+    }
+    .comm-row:first-child { border-radius: 3px 3px 0 0; }
+    .comm-row:last-child  { border-radius: 0 0 3px 3px; }
+    .comm-row.accent { background: var(--accent-soft); }
+    .comm-name { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
+    .comm-desc { font-size: 0.78rem; color: var(--ink-dim); line-height: 1.65; }
+    .comm-pct {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em; white-space: nowrap;
+      line-height: 1; padding-top: 0.1rem;
+    }
+    .comm-pct span { font-size: 0.75rem; font-weight: 400; color: var(--ink-dim); }
+
+    /* ── Highlight box (Plan A) ── */
+    .highlight-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.6rem;
+      border-radius: 0 3px 3px 0;
+    }
+    .highlight-box .label {
+      font-size: 0.7rem; letter-spacing: 0.16em; font-weight: 600;
+      color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .highlight-box p { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.85; }
+
+    /* ── Notice box (Plan A) ── */
+    .notice-box {
+      border: 1px solid var(--rule); background: var(--surface);
+      padding: 1.2rem 1.4rem; border-radius: 3px;
+    }
+    .notice-box .notice-title {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--accent); margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .notice-box p { font-size: 0.82rem; color: var(--ink-mid); line-height: 1.85; }
+    .notice-box .example {
+      margin-top: 0.7rem; padding-top: 0.7rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.78rem; color: var(--ink-dim);
+      font-style: italic; line-height: 1.85;
+    }
+
+    /* ── Stress table (Plan A) ── */
+    .stress-table { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; font-size: 0.85rem; }
+    .stress-table thead th {
+      background: var(--ink); color: var(--accent-pale);
+      font-weight: 600; letter-spacing: 0.06em;
+      font-size: 0.74rem; padding: 0.7rem 0.9rem; text-align: left;
+    }
+    .stress-table tbody tr:nth-child(even) td { background: var(--surface); }
+    .stress-table tbody tr:nth-child(odd)  td { background: var(--bg); }
+    .stress-table tbody td {
+      padding: 0.65rem 0.9rem; color: var(--ink-mid);
+      vertical-align: middle; border-bottom: 1px solid var(--rule);
+    }
+    .stress-table tbody td:first-child { color: var(--ink); font-weight: 500; }
+    .stress-table tfoot td {
+      padding: 0.75rem 0.9rem;
+      background: color-mix(in oklch, var(--accent) 6%, transparent);
+      font-weight: 700; color: var(--ink);
+      border-top: 2px solid var(--accent); font-size: 0.88rem;
+    }
+    .stress-table tfoot td:last-child {
+      color: var(--accent);
+      font-family: 'Fraunces', serif; font-size: 1.1rem;
+    }
+    .pct-pill {
+      display: inline-block; padding: 0.15rem 0.5rem;
+      background: var(--accent-soft); border-radius: 2px;
+      font-family: 'Fraunces', serif; font-weight: 700;
+      color: var(--accent); font-size: 1rem; letter-spacing: -0.01em;
+    }
+
+    /* ── Action items (Plan A) ── */
+    .action-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .action-item {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 1rem; padding: 1.1rem 1.2rem;
+      background: var(--surface); border-radius: 3px;
+      border-left: 3px solid var(--accent); align-items: start;
+    }
+    .action-item:nth-child(2) { border-left-color: color-mix(in oklch, var(--accent) 55%, var(--ink) 45%); }
+    .action-num { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .action-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+    .action-body  { font-size: 0.8rem; color: var(--ink-dim); line-height: 1.8; }
+
+    /* ── Direct commission (Plan B) ── */
+    .direct-comm {
+      display: flex; align-items: center; gap: 1.4rem;
+      padding: 1.3rem 1.4rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 1.6rem; border-radius: 0 3px 3px 0;
+    }
+    .dc-pct {
+      font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 800;
+      color: var(--accent-mid); letter-spacing: -0.03em; line-height: 1; flex-shrink: 0;
+    }
+    .dc-pct span { font-size: 1.2rem; font-weight: 400; }
+    .dc-text { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.8; }
+    .dc-text strong { color: var(--ink); }
+
+    /* ── Cascade (Plan B) ── */
+    .cascade-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 1rem; letter-spacing: 0.03em; }
+    .cascade { display: flex; flex-direction: column; gap: 2px; margin-bottom: 1rem; }
+    .cascade-row {
+      display: grid; grid-template-columns: 5.5rem 1fr auto;
+      align-items: center; gap: 0.8rem;
+      padding: 0.65rem 1rem;
+      background: var(--surface); border-radius: 2px;
+    }
+    .cascade-row.gen-1 { background: color-mix(in oklch, var(--accent) 8%, transparent); border-left: 3px solid var(--accent); }
+    .cascade-row.gen-2 { padding-left: 1.8rem; }
+    .cascade-row.gen-3 { padding-left: 2.6rem; opacity: 0.9; }
+    .cascade-row.gen-4 { padding-left: 3.4rem; opacity: 0.8; }
+    .cascade-row.gen-5 { padding-left: 4.2rem; opacity: 0.7; }
+    .cascade-row.gen-inf {
+      padding-left: 4.2rem; opacity: 0.55;
+      border: 1px dashed var(--rule); background: transparent;
+    }
+    .gen-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-dim); white-space: nowrap; }
+    .gen-1 .gen-label { color: var(--accent-mid); }
+    .gen-desc  { font-size: 0.8rem; color: var(--ink-mid); line-height: 1.5; }
+    .gen-pct {
+      font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 800;
+      color: var(--accent-mid); letter-spacing: -0.01em;
+      white-space: nowrap; text-align: right;
+    }
+    .gen-1 .gen-pct { font-size: 1.5rem; color: var(--accent); }
+    .gen-2 .gen-pct { font-size: 1.35rem; }
+    .gen-pct span { font-size: 0.7rem; font-weight: 400; color: var(--ink-dim); }
+    .cascade-formula {
+      padding: 0.9rem 1rem; background: var(--ink);
+      color: var(--accent-pale); font-size: 0.78rem;
+      letter-spacing: 0.06em; text-align: center;
+      border-radius: 0 0 3px 3px; line-height: 1.7;
+    }
+    .cascade-formula strong {
+      font-family: 'Fraunces', serif; font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: color-mix(in oklch, var(--accent) 80%, white 20%);
+    }
+
+    /* ── Math box (Plan B) ── */
+    .math-box {
+      background: var(--surface); border: 1px solid var(--rule);
+      border-radius: 3px; padding: 1.4rem 1.6rem; margin-bottom: 1.4rem;
+    }
+    .math-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--accent-mid); margin-bottom: 0.9rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .formula {
+      font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink); text-align: center;
+      padding: 0.8rem; background: var(--bg);
+      border-radius: 2px; margin-bottom: 0.8rem; letter-spacing: 0.02em;
+    }
+    .formula em { color: var(--accent-mid); font-style: normal; }
+    .math-box p { font-size: 0.84rem; color: var(--ink-mid); line-height: 1.85; }
+
+    /* ── Compliance (Plan B) ── */
+    .compliance-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+    }
+    .comp-card { background: var(--surface); padding: 1.3rem 1.2rem; }
+    .comp-num {
+      font-family: 'Fraunces', serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; color: var(--accent-mid); margin-bottom: 0.5rem;
+    }
+    .comp-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.8rem; line-height: 1.4; }
+    .comp-rules { display: flex; flex-direction: column; gap: 0.55rem; }
+    .comp-rule {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.8rem; color: var(--ink-mid); line-height: 1.75;
+    }
+    .comp-rule::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 0.55em;
+    }
+    .comp-rule strong { color: var(--ink); }
+    .tier-note {
+      margin-top: 0.9rem; padding: 0.8rem 1rem;
+      background: var(--surface); border-radius: 3px;
+      font-size: 0.78rem; color: var(--ink-dim); line-height: 1.8;
+      border-left: 2px solid var(--accent);
+    }
+    .tier-note strong { color: var(--accent-mid); }
+
+    /* ── Warning (Plan B) ── */
+    .warning-box {
+      background: oklch(0.98 0.02 50);
+      border: 1px solid oklch(0.85 0.08 60);
+      border-left: 3px solid oklch(0.68 0.12 55);
+      border-radius: 0 3px 3px 0;
+      padding: 1rem 1.2rem; margin-top: 1px;
+    }
+    .w-title { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; color: oklch(0.50 0.10 55); margin-bottom: 0.4rem; }
+    .warning-box p { font-size: 0.8rem; color: oklch(0.42 0.06 55); line-height: 1.8; }
+
+    /* ── Tier cards (shared) ── */
+    .tier-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+      margin-bottom: 1rem;
+    }
+    .tier-card { background: var(--bg); padding: 1.2rem 1rem; text-align: center; }
+    .tier-badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; padding: 0.25rem 0.65rem;
+      border-radius: 2px; margin-bottom: 0.7rem;
+    }
+    .tier-gm .tier-badge { background: oklch(0.88 0.06 78);  color: oklch(0.38 0.08 68); }
+    .tier-pm .tier-badge { background: oklch(0.85 0.04 200); color: oklch(0.30 0.06 200); }
+    .tier-dm .tier-badge { background: oklch(0.81 0.06 300); color: oklch(0.26 0.10 300); }
+    /* plan-a tier body */
+    .tier-target { font-size: 0.72rem; color: var(--ink-dim); letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+    .tier-amount { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1; margin-bottom: 0.6rem; }
+    .tier-pct { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
+    .tier-gm .tier-pct { color: oklch(0.60 0.09 78); }
+    .tier-pm .tier-pct { color: oklch(0.42 0.08 200); }
+    .tier-dm .tier-pct { color: oklch(0.44 0.10 300); }
+    .tier-label { font-size: 0.72rem; color: var(--ink-dim); letter-spacing: 0.06em; }
+    /* plan-b tier body */
+    .tier-title { font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; letter-spacing: 0.02em; }
+    .tier-body  { font-size: 0.77rem; color: var(--ink-dim); line-height: 1.7; }
+
+    /* ── Result row (shared) ── */
+    .result-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+      margin-bottom: 1.4rem;
+    }
+    .result-cell { background: var(--bg); padding: 1.1rem 1rem; text-align: center; }
+    .r-label { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink-dim); margin-bottom: 0.3rem; }
+    .r-value { font-family: 'Fraunces', serif; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .r-total  .r-value { color: var(--ink); }
+    .r-out    .r-value { color: oklch(0.52 0.09 28); }
+    .r-profit .r-value { color: oklch(0.44 0.10 155); }
+
+    /* ── Conclusion (shared) ── */
+    .conclusion {
+      background: color-mix(in oklch, oklch(0.44 0.10 155) 7%, transparent);
+      border: 1px solid color-mix(in oklch, oklch(0.44 0.10 155) 30%, transparent);
+      border-radius: 3px; padding: 1.1rem 1.4rem;
+      display: flex; align-items: flex-start; gap: 0.8rem;
+    }
+    .conclusion-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.12rem; }
+    .conclusion p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.85; }
+    .conclusion strong { color: var(--ink); }
+
+    /* ── Footer ── */
+    .doc-footer {
+      border-top: 1px solid var(--rule);
+      padding: 1.2rem 3.6rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif; font-size: 0.72rem;
+      letter-spacing: 0.2em; color: var(--accent-mid); font-weight: 300;
+    }
+    .footer-note { font-size: 0.7rem; color: var(--ink-dim); letter-spacing: 0.04em; }
+
+    /* ══ Print ══ */
+    @media print {
+      body { background: white; }
+      .nav-bar { display: none !important; }
+      .plan-wrap { display: none !important; }
+      .plan-wrap.visible { display: block !important; }
+      .page-wrapper { max-width: 100%; margin: 0; padding: 0; }
+      .doc { box-shadow: none; }
+      .cover { padding: 3rem 2.8rem 2.2rem; }
+      .body { padding: 2.2rem 2.8rem 2.8rem; }
+      .doc-footer { padding: 1rem 2.8rem; }
+      .section { page-break-inside: avoid; }
+      .subsection { page-break-inside: avoid; }
+      .tier-grid { page-break-inside: avoid; }
+      .stress-table { page-break-inside: avoid; }
+      .result-row { page-break-inside: avoid; }
+      .advantages { page-break-inside: avoid; }
+      .cascade { page-break-inside: avoid; }
+      .compliance-grid { page-break-inside: avoid; }
+      .section:nth-child(3) { page-break-before: always; }
+      @page { size: A4; margin: 0; }
+    }
+
+    /* ══ Responsive ══ */
+    @media (max-width: 640px) {
+      .nav-bar { padding: 0 1rem; gap: 0; }
+      .nav-brand { display: none; }
+      .nav-tab { padding: 0 0.8rem; font-size: 0.72rem; }
+      .body { padding: 2rem 1.4rem 2.4rem; }
+      .cover { padding: 2.4rem 1.4rem 2rem; }
+      .doc-footer { padding: 1rem 1.4rem; flex-direction: column; gap: 0.4rem; text-align: center; }
+      .advantages, .tier-grid, .result-row, .compliance-grid { grid-template-columns: 1fr; }
+      .direct-comm { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV BAR ══ -->
+<nav class="nav-bar" role="navigation">
+  <span class="nav-brand">METABIO · 悅動會</span>
+  <div class="nav-tabs">
+    <button class="nav-tab active-gold" data-target="plan-a" onclick="switchPlan('plan-a', this)">
+      渠道共贏獎勵計劃
+    </button>
+    <button class="nav-tab" data-target="plan-b" onclick="switchPlan('plan-b', this)">
+      無限代矩陣分潤計劃
+    </button>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-print" onclick="window.print()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      列印 / PDF
+    </button>
+  </div>
+</nav>
+
+<!-- ══ PLANS CONTAINER ══ -->
+<div class="plans-container">
+
+  <!-- ━━ PLAN A : 渠道共贏獎勵計劃 ━━ -->
+  <div id="plan-a" class="plan-wrap theme-gold visible">
+    <div class="page-wrapper">
+      <div class="doc">
+
+        <div class="cover">
+          <div class="cover-eyebrow">METABIO · 悅動會</div>
+          <h1 class="cover-title">KOC 渠道共贏<br>獎勵計劃書</h1>
+          <p class="cover-sub">核心願景：打造高黏性、無截流、利潤共享嘅健康銷售渠道</p>
+          <div class="cover-tags">
+            <span class="cover-tag">兩級固定綁定</span>
+            <span class="cover-tag">無平級截流</span>
+            <span class="cover-tag">伯樂共贏模式</span>
+            <span class="cover-tag">保底淨利潤 12%</span>
+            <span class="cover-tag">合法合規</span>
+          </div>
+        </div>
+
+        <div class="body">
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">一</span>
+              <h2 class="section-title">計劃概述與核心優勢</h2>
+            </div>
+            <p class="lead">本計劃旨在為悅動會產品線建立強大嘅 KOC（關鍵意見消費者）推廣矩陣。針對傳統經銷體系中「教識徒弟無師傅」（平級截流）嘅痛點，本計劃採用<strong>「伯樂共贏模式」</strong>。</p>
+            <div class="advantages">
+              <div class="adv-item">
+                <div class="adv-num">01</div>
+                <div class="adv-title">財務絕對安全</div>
+                <div class="adv-body">嚴格控制派息上限，確保頂層撥出極限不超過 27%，保留最少 12% 核心淨利潤。</div>
+              </div>
+              <div class="adv-item">
+                <div class="adv-num">02</div>
+                <div class="adv-title">終身兩級綁定</div>
+                <div class="adv-body">推薦關係永久生效，徒弟業績越好，師傅收益越高，徹底消除「壓制下線」嘅管理隱患。</div>
+              </div>
+              <div class="adv-item">
+                <div class="adv-num">03</div>
+                <div class="adv-title">合法合規經營</div>
+                <div class="adv-body">採用標準兩級分銷模型，符合台灣公平交易法及大灣區推廣佣金合規要求，規避 MLM 法律風險。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">二</span>
+              <h2 class="section-title">核心分潤機制佈局</h2>
+            </div>
+            <p class="lead">以單件產品利潤空間 <strong>39%</strong> 為基數，總利潤空間拆分為三大板塊，兼顧「個人銷售動力」與「團隊裂變動力」。</p>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span class="subsection-dot"></span>
+                <span class="subsection-title">2.1 &ensp;基礎銷售佣金</span>
+                <span class="subsection-limit">極限支出 20%</span>
+              </div>
+              <div class="commission-list">
+                <div class="comm-row accent">
+                  <div>
+                    <div class="comm-name">直接推廣佣金</div>
+                    <div class="comm-desc">賣出產品嘅 KOC 直接獲得。最直接、最簡單嘅分錢方式，確保基層 KOC 搵到錢。</div>
+                  </div>
+                  <div class="comm-pct">15<span>%</span></div>
+                </div>
+                <div class="comm-row">
+                  <div>
+                    <div class="comm-name">伯樂推薦佣金（固定）</div>
+                    <div class="comm-desc">招募該 KOC 嘅直接上線獲得。無條件固定發放，不受任何級別或業績影響。只要 B 賣出產品，A 永遠享有。</div>
+                  </div>
+                  <div class="comm-pct">5<span>%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span class="subsection-dot"></span>
+                <span class="subsection-title">2.2 &ensp;月度達標分紅</span>
+                <span class="subsection-limit">極限支出 5%</span>
+              </div>
+              <div class="tier-grid">
+                <div class="tier-card tier-gm">
+                  <span class="tier-badge">GM</span>
+                  <div class="tier-target">月度達標門檻</div>
+                  <div class="tier-amount">10 萬</div>
+                  <div class="tier-pct">2<span style="font-size:1rem">%</span></div>
+                  <div class="tier-label">黃金會員額外分紅</div>
+                </div>
+                <div class="tier-card tier-pm">
+                  <span class="tier-badge">PM</span>
+                  <div class="tier-target">月度達標門檻</div>
+                  <div class="tier-amount">30 萬</div>
+                  <div class="tier-pct">3.5<span style="font-size:1rem">%</span></div>
+                  <div class="tier-label">白金會員額外分紅</div>
+                </div>
+                <div class="tier-card tier-dm">
+                  <span class="tier-badge">DM</span>
+                  <div class="tier-target">月度達標門檻</div>
+                  <div class="tier-amount">50 萬</div>
+                  <div class="tier-pct">5<span style="font-size:1rem">%</span></div>
+                  <div class="tier-label">鑽石會員額外分紅</div>
+                </div>
+              </div>
+              <div class="notice-box">
+                <div class="notice-title">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  重要營運規則：級別保留，考評重置
+                </div>
+                <p>月結區間分紅嘅考評係<strong>每個月重置一次</strong>。會員嘅級別名銜只升不降（達標過一次即永久尊稱），但<strong>分紅考評嚴格按每個月計算</strong>，以防止「上岸躺平」情況。</p>
+                <p class="example">例：某 PM 一月份業績 30 萬，獲取 3.5% 分紅。若二月份回落至 15 萬，則只按 GM 嘅 2% 標準發放達標分紅。</p>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span class="subsection-dot"></span>
+                <span class="subsection-title">2.3 &ensp;超級伯樂培育獎</span>
+                <span class="subsection-limit">極限支出 2%</span>
+              </div>
+              <div class="highlight-box">
+                <div class="label">機制說明</div>
+                <p>當 A 推薦嘅 KOC（B）其當月業績達到 GM（10萬）或以上級別時，A 除咗原本固定嘅 5% 推薦佣金外，可額外獲批 B 團隊總業績嘅 <strong>2%</strong> 作為培育獎金。</p>
+              </div>
+              <div class="commission-list">
+                <div class="comm-row">
+                  <div>
+                    <div class="comm-name">心理效應</div>
+                    <div class="comm-desc">B 越強大，A 嘅被動收入越豐厚，真正做到利益一致，大領袖會全心全意扶持下線，從根本解決「平級截流」問題。</div>
+                  </div>
+                  <div class="comm-pct">+2<span>%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">三</span>
+              <h2 class="section-title">財務極限壓力測試（防爆驗證）</h2>
+            </div>
+            <p class="lead">以下推演全盤系統中最極端嘅派息情況：頂層領袖 A 培育出超級徒弟 B，B 團隊當月爆發，業績突破 50 萬，B 成功考評為 <strong>DM（鑽石會員）</strong>。</p>
+            <table class="stress-table">
+              <thead>
+                <tr>
+                  <th>獎金項目</th><th>接收者</th><th>支出比例</th><th>備註</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>直接推廣佣金</td><td>B 或 B 旗下 KOC</td><td><span class="pct-pill">15%</span></td><td>第一線銷售獎勵</td></tr>
+                <tr><td>伯樂推薦佣金</td><td>A（B 的直接上線）</td><td><span class="pct-pill">5%</span></td><td>第二線固定獎勵</td></tr>
+                <tr><td>DM 月度達標分紅</td><td>B</td><td><span class="pct-pill">5%</span></td><td>最高階層業績獎池</td></tr>
+                <tr><td>超級伯樂培育獎</td><td>A</td><td><span class="pct-pill">2%</span></td><td>徒弟達標，師傅額外獎勵</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="2"><strong>極限總派息上限</strong></td><td><strong>27%</strong></td><td>財務模型穩健邊界</td></tr>
+              </tfoot>
+            </table>
+            <div class="result-row">
+              <div class="result-cell r-total"><div class="r-label">產品利潤空間</div><div class="r-value">39%</div></div>
+              <div class="result-cell r-out"><div class="r-label">極限最高支出</div><div class="r-value">27%</div></div>
+              <div class="result-cell r-profit"><div class="r-label">保底淨利潤</div><div class="r-value">12%</div></div>
+            </div>
+            <div class="conclusion">
+              <span class="conclusion-icon">✓</span>
+              <p><strong>結論：</strong>在最極端、獎金全數派發嘅情況下，系統依然能為你鎖定 <strong>12% 嘅絕對淨利潤</strong>。財務模型 100% 穩健，無穿底風險。即使徒弟業績極度爆發，你嘅利潤底線依然受到嚴格保護。</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">四</span>
+              <h2 class="section-title">計劃執行建議與下一步</h2>
+            </div>
+            <div class="action-list">
+              <div class="action-item">
+                <div class="action-num">1</div>
+                <div>
+                  <div class="action-title">視覺化包裝</div>
+                  <div class="action-body">將 GM、PM、DM 嘅升級路徑設計成清晰嘅圖表，強調「徒弟賺錢，師傅分紅」嘅共贏概念，淡化複雜嘅計算，讓潛在 KOC 直觀理解加入嘅價值。</div>
+                </div>
+              </div>
+              <div class="action-item">
+                <div class="action-num">2</div>
+                <div>
+                  <div class="action-title">首批種子扶持</div>
+                  <div class="action-body">喺計劃推出初期，針對首批加盟嘅 KOC 提供「首月業績門檻減半」等迎新優惠，加快建立第一個 PM 或 DM 嘅成功案例（Success Story），用真實數據吸引更多人加入。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="doc-footer">
+          <span class="footer-brand">METABIO · 悅動會</span>
+          <span class="footer-note">KOC 渠道共贏獎勵計劃書　·　內部機密文件</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /plan-a -->
+
+  <!-- ━━ PLAN B : 無限代矩陣分潤計劃 ━━ -->
+  <div id="plan-b" class="plan-wrap theme-jade">
+    <div class="page-wrapper">
+      <div class="doc">
+
+        <div class="cover">
+          <div class="cover-eyebrow">METABIO · 悅動會 · 香港市場</div>
+          <h1 class="cover-title">KOC 無限代矩陣<br>分潤計劃</h1>
+          <p class="cover-sub">以「無限項等比數列」分潤模型驅動，最大化激發 KOC 招募同推廣動力，同時確保系統財務絕對安全。</p>
+          <div class="cover-tags">
+            <span class="cover-tag">無限代裂變</span>
+            <span class="cover-tag">50% 遞減模型</span>
+            <span class="cover-tag">保底淨利潤 9%</span>
+            <span class="cover-tag">零會費</span>
+            <span class="cover-tag">香港合規</span>
+          </div>
+        </div>
+
+        <div class="body">
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">一</span>
+              <h2 class="section-title">計劃願景與香港市場定位</h2>
+            </div>
+            <p class="lead">香港市場節奏快、圈子緊密，KOC 之間嘅影響力極容易發生裂變。本計劃採用「無限項等比數列」分潤模型，以「無限代」嘅收益憧憬，最大化激發 KOC 嘅招募同推廣動力。系統自動追蹤所有衍生網絡，確保每一位參與者都能從其建立嘅銷售矩陣中獲得持續性嘅被動收入。</p>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">二</span>
+              <h2 class="section-title">核心分潤機制：無限裂變引擎</h2>
+            </div>
+            <p class="lead">本計劃摒棄複雜嘅考核，採用單一、透明且具備無限延伸性嘅獎勵公式：<strong>「下線收益的 50%」</strong>。</p>
+            <div class="direct-comm">
+              <div class="dc-pct">15<span>%</span></div>
+              <div class="dc-text">
+                <strong>個人直接推廣佣金</strong><br>
+                任何 KOC 只要直接成功售出一件產品，即可獲得該產品售價 15% 嘅直接佣金。清晰、即時、無附加條件。
+              </div>
+            </div>
+            <p class="cascade-title">矩陣裂變獎賞（無限代延伸）——每代獲取上一代直接佣金的 50%</p>
+            <div class="cascade">
+              <div class="cascade-row gen-1"><span class="gen-label">第一代</span><span class="gen-desc">直接賣貨者</span><span class="gen-pct">15<span>%</span></span></div>
+              <div class="cascade-row gen-2"><span class="gen-label">第二代</span><span class="gen-desc">賣貨者嘅直接推薦人</span><span class="gen-pct">7.5<span>%</span></span></div>
+              <div class="cascade-row gen-3"><span class="gen-label">第三代</span><span class="gen-desc">第二代嘅推薦人</span><span class="gen-pct">3.75<span>%</span></span></div>
+              <div class="cascade-row gen-4"><span class="gen-label">第四代</span><span class="gen-desc">第三代嘅推薦人</span><span class="gen-pct">1.875<span>%</span></span></div>
+              <div class="cascade-row gen-5"><span class="gen-label">第五代</span><span class="gen-desc">第四代嘅推薦人</span><span class="gen-pct">0.9375<span>%</span></span></div>
+              <div class="cascade-row gen-inf"><span class="gen-label">第 ∞ 代</span><span class="gen-desc">如此類推，佣金趨近於零但永不終止</span><span class="gen-pct">→ 0<span>%</span></span></div>
+            </div>
+            <div class="cascade-formula">
+              每代佣金 = 上一代佣金 × ½ &ensp;|&ensp; 全網絡總派息上限 = <strong>30%</strong>（數學極限）
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">三</span>
+              <h2 class="section-title">財務安全驗證：極限防爆測試</h2>
+            </div>
+            <p class="lead">作為銷售系統，首要條件是確保資金鏈絕對安全。以下以數學論證系統嘅財務穩健性。</p>
+            <div class="math-box">
+              <div class="math-title">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                無限項等比數列數學論證
+              </div>
+              <div class="formula">
+                15 + 7.5 + 3.75 + 1.875 + ... <em>∞</em>&ensp;=&ensp;<em>15 ÷ (1 − ½)</em>&ensp;=&ensp;<em>30</em>
+              </div>
+              <p>根據數學上嘅「無限項等比數列」公式 S = a ÷ (1 − r)，當起始值 a = 15%，公比 r = 0.5，無論網絡裂變至幾多代，全網絡可分配嘅總佣金之極限值永遠等於 <strong>30%</strong>，而非無限增長。</p>
+            </div>
+            <div class="result-row">
+              <div class="result-cell r-total"><div class="r-label">系統總利潤空間</div><div class="r-value">39%</div></div>
+              <div class="result-cell r-out"><div class="r-label">矩陣極限總派息</div><div class="r-value">30%</div></div>
+              <div class="result-cell r-profit"><div class="r-label">保底淨利潤</div><div class="r-value">9%</div></div>
+            </div>
+            <div class="conclusion">
+              <span class="conclusion-icon">✓</span>
+              <p><strong>結論：</strong>無論 KOC 網絡裂變至第幾萬代，每賣出一件貨品，系統最少必有 <strong>9% 絕對淨利潤</strong>。此為數學定論，絕對不存在入不敷支嘅風險。</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">四</span>
+              <h2 class="section-title">榮譽與級別認證機制</h2>
+            </div>
+            <p class="lead">引入純榮譽性質嘅會員等級制度，加強 KOC 團隊嘅凝聚力同榮譽感。等級根據月度團隊總銷量作考評及重置，推動持續活躍度。</p>
+            <div class="tier-grid">
+              <div class="tier-card tier-gm">
+                <span class="tier-badge">GM</span>
+                <div class="tier-title">Gold Member</div>
+                <div class="tier-body">黃金會員<br>團隊初具規模，月結業績達標</div>
+              </div>
+              <div class="tier-card tier-pm">
+                <span class="tier-badge">PM</span>
+                <div class="tier-title">Platinum Member</div>
+                <div class="tier-body">白金會員<br>團隊持續擴張，月結業績達標</div>
+              </div>
+              <div class="tier-card tier-dm">
+                <span class="tier-badge">DM</span>
+                <div class="tier-title">Diamond Member</div>
+                <div class="tier-body">鑽石會員<br>頂級市場影響力，月結業績達標</div>
+              </div>
+            </div>
+            <div class="tier-note">
+              <strong>重要說明：</strong>以上級別名銜僅作榮譽及官方資源傾斜指標，<strong>不改變無限代 50% 遞減嘅基礎分佣邏輯</strong>。考評每月重置，確保團隊持續活躍。
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <span class="section-num">五</span>
+              <h2 class="section-title">香港市場營運及合規重點</h2>
+            </div>
+            <p class="lead">喺香港推行此類無限代計劃，必須嚴格把控以下兩大命脈。</p>
+            <div class="compliance-grid">
+              <div class="comp-card">
+                <div class="comp-num">01</div>
+                <div class="comp-title">法律合規<br>避開《禁止層壓式推銷條例》（第 617 章）紅線</div>
+                <div class="comp-rules">
+                  <div class="comp-rule"><strong>絕對零會費：</strong>招募 KOC 必須完全免費，絕對不能收取任何形式嘅「入會費」、「加盟費」或「首批囤貨要求」。</div>
+                  <div class="comp-rule"><strong>收益基於實際銷售：</strong>所有佣金（包括無限代衍生獎賞）只能來自真實嘅產品銷售額，絕對不能因「成功招募一個人」而獲得人頭費。</div>
+                  <div class="comp-rule">只要收益 100% 建基於零售，便屬於合法嘅經銷獎勵，符合香港相關法規。</div>
+                </div>
+              </div>
+              <div class="comp-card">
+                <div class="comp-num">02</div>
+                <div class="comp-title">IT 系統與<br>「碎銀」提現機制</div>
+                <div class="comp-rules">
+                  <div class="comp-rule"><strong>小數點精度：</strong>去到第 5 代或以後，佣金會出現多個小數點。後台 IT 系統必須具備極高精確度嘅自動結算能力。</div>
+                  <div class="comp-rule"><strong>提現門檻設計：</strong>建議設立最低提現門檻（例如帳戶累積滿 <strong>$500 HKD</strong> 方可申請過數），以降低行政同銀行手續費成本。</div>
+                  <div class="comp-rule">此設計可有效避免頻繁處理極細額銀行轉帳，降低營運開支。</div>
+                </div>
+              </div>
+            </div>
+            <div class="warning-box">
+              <div class="w-title">⚠ 風險提示</div>
+              <p>以上合規要點為最低基準。建議正式推出前，諮詢熟悉香港《競爭條例》及《禁止層壓式推銷條例》嘅法律顧問，確保計劃細則 100% 符合最新監管要求。</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="doc-footer">
+          <span class="footer-brand">METABIO · 悅動會</span>
+          <span class="footer-note">KOC 無限代矩陣分潤計劃　·　內部機密文件</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /plan-b -->
+
+</div><!-- /plans-container -->
+
+<script>
+  function switchPlan(id, btn) {
+    document.querySelectorAll('.plan-wrap').forEach(el => el.classList.remove('visible'));
+    document.getElementById(id).classList.add('visible');
+
+    document.querySelectorAll('.nav-tab').forEach(t => {
+      t.classList.remove('active-gold', 'active-jade');
+    });
+    btn.classList.add(id === 'plan-a' ? 'active-gold' : 'active-jade');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
